@@ -70,7 +70,7 @@ Mechanics that make it work:
 
 Benchmarks for form-to-calendar flows: 50 to 70 percent of qualified demo submits book a slot when the calendar is instant. Flows that end with "we will reach out" convert 15 to 30 percent of submits to a booked meeting, because every manual step leaks.
 
-For the 30 to 50 percent who do not book, and for forms without instant scheduling, speed-to-lead takes over. Design target: first human response within 5 minutes during coverage hours. Contact rates fall off steeply within the first hour after submit, and a lead worked the next day behaves like a cold lead. Practical architecture: instant alert to the owner (Slack or phone, not email), a 5-minute claim window, automatic escalation to a backup, and a queue report someone reviews weekly. Outside coverage hours, send a scheduling link immediately and set the clock to start at the next coverage window.
+For the 30 to 50 percent who do not book, and for forms without instant scheduling, speed-to-lead takes over. Design target: first human response within 5 minutes during coverage hours. Contact rates fall off steeply within the first hour after submit (the InsideSales.com/MIT lead response study found contact odds fall more than 10x within the first hour; see lead-routing), and a lead worked the next day behaves like a cold lead. Practical architecture: instant alert to the owner (Slack or phone, not email), a 5-minute claim window, automatic escalation to a backup, and a queue report someone reviews weekly. Outside coverage hours, send a scheduling link immediately and set the clock to start at the next coverage window.
 
 ## Qualification Flow
 
