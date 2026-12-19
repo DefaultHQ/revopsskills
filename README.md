@@ -130,6 +130,8 @@ Run `gtm-context` first. It interviews you once about your motion, segments, fun
 
 Invoke a skill directly (`/funnel-audit`, `/pipeline-coverage`) or just describe the task; agents match skills from the description. Skills are vendor-neutral. They name tools like Salesforce, HubSpot, Gong, and Clay as examples, never as recommendations you have to follow.
 
+[`evals/`](evals/README.md) holds known-answer questions for four skills, with a small checker, so a change to a formula or rule can be tested against hand-worked answers.
+
 ## Author
 
 Built by [Stan Rymkiewicz](https://github.com/stan-default), Head of Growth at [Default](https://default.com). MIT licensed. PRs welcome, especially benchmark corrections from people with better data.

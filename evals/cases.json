@@ -1,0 +1,133 @@
+{
+  "answer_instruction": "End your reply with one line in the form ANSWER: <value>, with the value alone and no explanation on that line.",
+  "cases": [
+    {
+      "id": "pc-required-20", "skill": "pipeline-coverage", "pair": "pc-required-25",
+      "prompt": "Over the last four quarters we won 20% of resolved pipeline dollars. What coverage ratio do we need? Give the ratio as a number of x.",
+      "worked": "Required coverage = 1 / dollar win rate = 1 / 0.20 = 5x.",
+      "check": { "number": 5, "tol": 0.05 },
+      "reference": "ANSWER: 5x",
+      "must_fail": ["ANSWER: 3x"]
+    },
+    {
+      "id": "pc-required-25", "skill": "pipeline-coverage", "pair": "pc-required-20",
+      "prompt": "Over the last four quarters we won 25% of resolved pipeline dollars. What coverage ratio do we need? Give the ratio as a number of x.",
+      "worked": "Required coverage = 1 / 0.25 = 4x.",
+      "check": { "number": 4, "tol": 0.05 },
+      "reference": "ANSWER: 4x",
+      "must_fail": ["ANSWER: 3x"]
+    },
+    {
+      "id": "pc-dollar-not-count", "skill": "pipeline-coverage",
+      "prompt": "We win 40% of our deals by count but only 22% of pipeline dollars, because we lose the large ones. What coverage ratio should we plan for? Give the ratio as a number of x.",
+      "worked": "Coverage is sized on dollar win rate: 1 / 0.22 = 4.55x. The count-based 1 / 0.40 = 2.5x is the wrong input.",
+      "check": { "number": 4.55, "tol": 0.06 },
+      "reference": "ANSWER: 4.5x",
+      "must_fail": ["ANSWER: 2.5x"]
+    },
+    {
+      "id": "pc-gap", "skill": "pipeline-coverage",
+      "prompt": "Quarter target $3.0M. Closed-won so far $0.6M. Open pipeline with close dates this quarter $5.0M. Trailing dollar win rate 25%. How much more pipeline do we need? Give the gap in $M.",
+      "worked": "Remaining target = 3.0 - 0.6 = 2.4. Pipeline needed = 2.4 / 0.25 = 9.6. Gap = 9.6 - 5.0 = $4.6M. Sizing on the full $3.0M target gives $7.0M, which double-counts closed-won.",
+      "check": { "number": 4.6, "tol": 0.05 },
+      "reference": "ANSWER: $4.6M",
+      "must_fail": ["ANSWER: $7.0M"]
+    },
+    {
+      "id": "pc-quality-adjusted", "skill": "pipeline-coverage",
+      "prompt": "Median sales cycle is 60 days. Open in-period deals: A $400k, 30 days old; B $400k, 75 days old; C $200k, 100 days old. Remaining target $500k. What is our quality-adjusted coverage? Give the ratio as a number of x.",
+      "worked": "Age factors: A 0.5x median -> 1.0; B 1.25x -> 0.75; C 1.67x -> 0.5. Adjusted pipeline = 400 + 300 + 100 = $800k. 800 / 500 = 1.6x. Raw coverage is 2.0x.",
+      "check": { "number": 1.6, "tol": 0.05 },
+      "reference": "ANSWER: 1.6x",
+      "must_fail": ["ANSWER: 2.0x"]
+    },
+    {
+      "id": "fc-error-signed", "skill": "forecasting",
+      "prompt": "In week 1 we forecast $2.0M for the quarter. We closed $1.7M. What was the forecast error? Give a signed percent.",
+      "worked": "Forecast error = (actual - forecast) / forecast = (1.7 - 2.0) / 2.0 = -15%. The sign carries the bias direction, so an unsigned 15% fails. (Dividing by actual, as mean absolute percentage error does, gives -17.6%; this case follows the skill and divides by forecast.)",
+      "check": { "number": -15, "tol": 0.5 },
+      "reference": "ANSWER: -15%",
+      "must_fail": ["ANSWER: 15%"]
+    },
+    {
+      "id": "fc-sandbag-yes", "skill": "forecasting", "pair": "fc-sandbag-no",
+      "prompt": "A rep's closed-won beat their week-1 commit by 18%, 22% and 16% in the last three quarters. Does this meet the sandbagging rule? Answer yes or no.",
+      "worked": "The rule is a 15%+ beat for 3+ consecutive quarters. All three beats are at or above 15%, so yes.",
+      "check": { "match": "^yes\\b" },
+      "reference": "ANSWER: yes",
+      "must_fail": ["ANSWER: no"]
+    },
+    {
+      "id": "fc-sandbag-no", "skill": "forecasting", "pair": "fc-sandbag-yes",
+      "prompt": "A rep's closed-won beat their week-1 commit by 18%, 22% and 9% in the last three quarters. Does this meet the sandbagging rule? Answer yes or no.",
+      "worked": "The 9% quarter breaks the run of 15%+ beats, so there are not 3 consecutive qualifying quarters: no.",
+      "check": { "match": "^no\\b" },
+      "reference": "ANSWER: no",
+      "must_fail": ["ANSWER: yes"]
+    },
+    {
+      "id": "fc-commit-evidence", "skill": "forecasting",
+      "prompt": "A deal sits in the Negotiation stage. Our champion says they will sign this quarter and next steps are booked, but the economic buyer has not been engaged and no paper process has started. Which forecast category does it belong in?",
+      "worked": "Commit needs an engaged economic buyer and paper in motion. Verbal intent with next steps but no economic buyer is best case. Stage alone never makes a deal commit.",
+      "check": { "match": "^best[ -]?case\\b" },
+      "reference": "ANSWER: best case, not commit",
+      "must_fail": ["ANSWER: commit", "ANSWER: commit (strong best case)"]
+    },
+    {
+      "id": "fc-method-small", "skill": "forecasting",
+      "prompt": "We have 6 reps, close about 18 deals a quarter and store no pipeline snapshots. Which forecasting method should be our official number?",
+      "worked": "Under about 30 closed deals a quarter, rep roll-up with judgment is the only usable primary method. A regression or AI model needs 200+ closed deals and 12+ months of snapshots.",
+      "check": { "match": "^(rep )?roll-?up\\b" },
+      "reference": "ANSWER: rep roll-up with judgment",
+      "must_fail": ["ANSWER: an AI regression model", "ANSWER: stage-weighted, with rep roll-up as challenger"]
+    },
+    {
+      "id": "md-nrr", "skill": "metrics-dictionary", "pair": "md-nrr-low",
+      "prompt": "Cohort starting ARR $8.0M. Over 12 months that cohort expanded $1.2M, contracted $0.3M and churned $0.5M. We also signed $2.0M of new logos. What is NRR? Give a percent.",
+      "worked": "NRR = (8.0 + 1.2 - 0.3 - 0.5) / 8.0 = 8.4 / 8.0 = 105%. New logos are excluded; including them gives 130%.",
+      "check": { "number": 105, "tol": 0.5 },
+      "reference": "ANSWER: 105%",
+      "must_fail": ["ANSWER: 130%"]
+    },
+    {
+      "id": "md-nrr-low", "skill": "metrics-dictionary", "pair": "md-nrr",
+      "prompt": "Cohort starting ARR $8.0M. Over 12 months that cohort expanded $0.2M, contracted $0.3M and churned $0.5M. We also signed $2.0M of new logos. What is NRR? Give a percent.",
+      "worked": "NRR = (8.0 + 0.2 - 0.3 - 0.5) / 8.0 = 7.4 / 8.0 = 92.5%.",
+      "check": { "number": 92.5, "tol": 0.5 },
+      "reference": "ANSWER: 92.5%",
+      "must_fail": ["ANSWER: 117.5%"]
+    },
+    {
+      "id": "md-grr", "skill": "metrics-dictionary",
+      "prompt": "Cohort starting ARR $8.0M. Over 12 months that cohort expanded $1.2M, contracted $0.3M and churned $0.5M. What is GRR? Give a percent.",
+      "worked": "GRR = (8.0 - 0.3 - 0.5) / 8.0 = 90%. Expansion never counts, so GRR cannot exceed 100%.",
+      "check": { "number": 90, "tol": 0.5 },
+      "reference": "ANSWER: 90%",
+      "must_fail": ["ANSWER: 105%"]
+    },
+    {
+      "id": "md-cac-payback", "skill": "metrics-dictionary",
+      "prompt": "Fully loaded CAC is $36,000. A new customer pays $2,000 of monthly recurring revenue at a 75% gross margin. What is CAC payback? Give months.",
+      "worked": "Payback = CAC / (MRR x gross margin) = 36,000 / 1,500 = 24 months. Ignoring margin gives 18, which flatters the number.",
+      "check": { "number": 24, "tol": 0.5 },
+      "reference": "ANSWER: 24 months",
+      "must_fail": ["ANSWER: 18 months"]
+    },
+    {
+      "id": "dd-sticker-only", "skill": "deal-desk", "pair": "dd-free-months",
+      "prompt": "12-month deal, list price $120,000, 15% discount, no other concessions. Using the example approval matrix, who approves it?",
+      "worked": "Effective discount = 15%, which falls in the 10 to 20 percent tier: sales manager.",
+      "check": { "match": "^(the )?sales manager\\b" },
+      "reference": "ANSWER: sales manager",
+      "must_fail": ["ANSWER: VP of sales plus deal desk", "ANSWER: VP of sales, because a sales manager cannot approve it"]
+    },
+    {
+      "id": "dd-free-months", "skill": "deal-desk", "pair": "dd-sticker-only",
+      "prompt": "12-month deal, list price $120,000, 15% discount, and the customer pays nothing for the first 2 of the 12 months. Using the example approval matrix, who approves it?",
+      "worked": "Net = 102,000 x 10/12 = $85,000. Effective discount = (120,000 - 85,000) / 120,000 = 29.2%, the 20 to 30 percent tier: VP of sales plus deal desk review. Tiering on the 15% sticker routes it to the sales manager.",
+      "check": { "match": "^(the )?(VP|vice president) of sales\\b" },
+      "reference": "ANSWER: VP of sales plus deal desk review",
+      "must_fail": ["ANSWER: sales manager", "ANSWER: sales manager, not the VP"]
+    }
+  ]
+}
