@@ -48,9 +48,11 @@ Every assignment has a timeout and a fallback. Vacations, quota-safe reps, and f
 
 The research base is consistent in direction across studies (Lead Response Management studies, InsideSales/XANT, Harvard Business Review's 2011 audit of B2B firms):
 
-- Odds of making contact drop roughly 10x when first response slips from 5 minutes to 30 minutes. Odds of qualifying the lead drop on a similar curve.
-- Responding within 5 minutes versus 1 hour is an order-of-magnitude difference in contact rate, not a marginal one.
+- Measured in 5-minute increments, odds of making contact drop about 100x when first response slips from 5 minutes to 30 minutes, and odds of qualifying the lead drop about 21x. Even 5 versus 10 minutes cuts contact odds about 5x ([InsideSales.com/MIT Lead Response Management study](https://www.mortech.com/hs-fs/hub/25649/file-13535879-pdf/docs/mit_study.pdf)).
+- Measured by the hour in the same study, odds of contact fall more than 10x and odds of qualifying more than 6x within the first hour.
 - The Harvard Business Review audit found average B2B response time measured in days, with a large share of companies never responding at all. Beating the median is cheap.
+
+The InsideSales.com/MIT figures come from Oldroyd and Elkington (2007): six companies, more than 15,000 web leads and 100,000 call attempts. The study was vendor-run, reports odds ratios rather than contact rates, and did not measure close rates, so treat the size of the effect as directional.
 
 Interpretation for design: the difference between a 4-minute and a 40-minute median first touch is worth more than almost any downstream optimization. Typical B2B software-as-a-service targets, which tighten with lower contract value and a higher-velocity motion:
 
